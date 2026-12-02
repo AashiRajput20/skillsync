@@ -1,4 +1,4 @@
-# SkillSync AI
+# SkillSync 
 
 **An AI job-matching assistant: semantic search, explainable recommendations, and a tool-calling agent that only reports actions that really happened.**
 
