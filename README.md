@@ -256,18 +256,6 @@ The suite uses a separate SQLite file, an empty `GROQ_API_KEY`, a mocked LLM and
 - Profile text (headline, bio, skills, experience level) is sent to Groq when AI features are used. Names and emails are not.
 - **There is no authentication or rate limiting.** Any caller can use any profile id, and AI endpoints spend your Groq quota. Run locally or bind to localhost, as Docker Compose does, and do not expose it publicly.
 
-## Screenshots
-
-Add images to `docs/screenshots/` and update the paths.
-
-| Dashboard | Job search |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Job search](docs/screenshots/job-search.png) |
-
-| AI assistant | Saved jobs |
-|---|---|
-| ![AI assistant](docs/screenshots/assistant.png) | ![Saved jobs](docs/screenshots/saved-jobs.png) |
-
 ## Future improvements
 
 - Authentication and per-user authorization, plus rate limiting
