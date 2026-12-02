@@ -278,10 +278,6 @@ Add images to `docs/screenshots/` and update the paths.
 - Streaming chat responses and persisted conversations
 - CI that runs pytest and the security check on every push
 
-## License
-
-Add a license file (for example MIT) before publishing.
-
 ## Author
 
 Your Name · [Aashi Rajput](https://github.com/AashiRajput20)
