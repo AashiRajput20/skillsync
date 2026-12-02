@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    # Real values come from your private .env at runtime. required: false lets the stack
+    # start without one (the AI features then use their fallbacks).
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SKILLSYNC_DB_PATH: /data/skillsync.db
+    ports:
+      - "127.0.0.1:8000:8000"   # reachable from this PC only: the API has no login
+    volumes:
+      - skillsync-data:/data    # the SQLite database
+      - hf-cache:/models        # the downloaded embedding model
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 300s        # first start downloads the model
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      SKILLSYNC_API_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  skillsync-data:
+  hf-cache:
